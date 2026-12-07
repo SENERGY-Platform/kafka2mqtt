@@ -34,12 +34,14 @@ type Config struct {
 
 	FilterQuery string
 
-	MqttBroker       string
-	MqttUser         string //keycloak-client
-	MqttPw           string `config:"secret"` //keycloak-secret
-	MqttClientId     string
-	MqttQos          uint8
-	MqttTopicMapping string
+	MqttBroker string
+	// Only the platform broker is internal; a broker the user configures is not.
+	MqttBrokerAllowInternal bool
+	MqttUser                string //keycloak-client
+	MqttPw                  string `config:"secret"` //keycloak-secret
+	MqttClientId            string
+	MqttQos                 uint8
+	MqttTopicMapping        string
 
 	Debug      bool
 	LogHandler string

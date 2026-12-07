@@ -8,6 +8,7 @@
   "MqttPw": "",
   "MqttClientId": "kafka2mqtt",
   "MqttBroker": "localhost:1883",
+  "MqttBrokerAllowInternal": false,
   "MqttQos": 0,
   "MqttTopicMapping": "[{\"query\":\".device_id\", \"topic\":\"kafka2mqtt/device_id\"}, {\"query\":\".\", \"topic\":\"kafka2mqtt/full\"}, {\"query\":\".value\", \"topic\":\"kafka2mqtt/value\"}]",
   "Debug": false,

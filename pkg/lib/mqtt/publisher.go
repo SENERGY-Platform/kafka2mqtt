@@ -32,7 +32,9 @@ type Publisher struct {
 	debug  bool
 }
 
-func NewPublisher(ctx context.Context, wg *sync.WaitGroup, broker string, user string, pw string, client string, qos uint8, debug bool) (mqtt *Publisher, err error) {
+// NewPublisher refuses brokers that resolve to an internal address unless
+// allowInternal is set, which only the platform broker gets.
+func NewPublisher(ctx context.Context, wg *sync.WaitGroup, broker string, user string, pw string, client string, qos uint8, allowInternal bool, debug bool) (mqtt *Publisher, err error) {
 	mqtt = &Publisher{debug: debug, qos: qos}
 	options := paho.NewClientOptions().
 		SetPassword(pw).
@@ -41,6 +43,9 @@ func NewPublisher(ctx context.Context, wg *sync.WaitGroup, broker string, user s
 		SetCleanSession(true).
 		SetClientID(client).
 		AddBroker(broker)
+	if !allowInternal {
+		options.SetCustomOpenConnectionFn(openExternalConnection)
+	}
 
 	mqtt.client = paho.NewClient(options)
 	if token := mqtt.client.Connect(); token.Wait() && token.Error() != nil {

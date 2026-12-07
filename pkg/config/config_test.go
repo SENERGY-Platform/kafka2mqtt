@@ -45,3 +45,15 @@ func TestHandleEnvironmentVarsMasksSecrets(t *testing.T) {
 		t.Errorf("mqtt password not applied: %q", config.MqttPw)
 	}
 }
+
+// The image ships config.json, so its value is what every instance without
+// MQTT_BROKER_ALLOW_INTERNAL gets.
+func TestShippedConfigRefusesInternalBrokers(t *testing.T) {
+	config, err := LoadConfig("../../config.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if config.MqttBrokerAllowInternal {
+		t.Error("config.json sets MqttBrokerAllowInternal; instances with a custom broker would reach internal addresses")
+	}
+}

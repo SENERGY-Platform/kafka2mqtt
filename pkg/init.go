@@ -37,7 +37,7 @@ func Start(ctx context.Context, config config.Config) (wg *sync.WaitGroup, err e
 	if !strings.Contains(broker, ":") {
 		broker += ":1883"
 	}
-	publisher, err := mqtt.NewPublisher(ctx, wg, broker, config.MqttUser, config.MqttPw, config.MqttClientId, config.MqttQos, config.Debug)
+	publisher, err := mqtt.NewPublisher(ctx, wg, broker, config.MqttUser, config.MqttPw, config.MqttClientId, config.MqttQos, config.MqttBrokerAllowInternal, config.Debug)
 	if err != nil {
 		debug.PrintStack()
 		return wg, err
