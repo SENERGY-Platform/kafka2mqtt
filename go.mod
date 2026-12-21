@@ -6,7 +6,7 @@ require (
 	github.com/SENERGY-Platform/go-service-base/struct-logger v0.8.2
 	github.com/Shopify/sarama v1.38.1
 	github.com/eclipse/paho.mqtt.golang v1.5.2
-	github.com/itchyny/gojq v0.12.20
+	github.com/itchyny/gojq v0.12.21
 )
 
 require (
